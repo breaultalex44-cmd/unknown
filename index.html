@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>TubeSim Studio</title><style>
+:root{--bg:#fff;--fg:#0f0f0f;--mut:#606060;--card:#f2f2f2;--line:#e0e0e0;--acc:#e11d2e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f0f;--fg:#f1f1f1;--mut:#aaa;--card:#272727;--line:#3a3a3a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f0f;--fg:#f1f1f1;--mut:#aaa;--card:#272727;--line:#3a3a3a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:76px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+*{box-sizing:border-box}button,input,textarea{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+header b{flex:1;font-size:17px}header b i{color:var(--acc);font-style:normal}
+.bk{background:none;border:0;font-size:24px;padding:0 6px;cursor:pointer}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:640px;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;background:none;border:0;padding:9px 0;font-size:11px;color:var(--mut);cursor:pointer}nav button span{display:block;font-size:20px}nav .on{color:var(--fg);font-weight:600}
+.ban{aspect-ratio:4/1;background-size:cover;background-position:center}
+.ci{display:flex;gap:14px;align-items:center;padding:14px}.ci h1{margin:0;font-size:22px}
+.mut{color:var(--mut)}.pad{padding:0 14px 12px}.clamp{padding:0 14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.av{border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;background-size:cover;background-position:center}
+.btns{display:flex;gap:8px;padding:12px 14px;flex-wrap:wrap}
+.b{background:var(--card);border:0;border-radius:18px;padding:8px 14px;cursor:pointer;font-weight:600}.b.r{background:var(--acc);color:#fff}.b:disabled{opacity:.45}.b.on{background:var(--fg);color:var(--bg)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}.tabs button{flex:1;background:none;border:0;padding:11px;text-transform:capitalize;color:var(--mut);border-bottom:2px solid transparent;cursor:pointer}.tabs .on{color:var(--fg);border-color:var(--fg);font-weight:600}
+.vc{display:block;cursor:pointer;margin-bottom:16px}.th{position:relative;aspect-ratio:16/9;background-size:cover;background-position:center;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;text-align:center;padding:12px;text-shadow:0 2px 8px #0008}
+.dur{position:absolute;right:6px;bottom:6px;background:#000c;color:#fff;font-size:12px;padding:1px 5px;border-radius:4px;text-shadow:none;font-weight:500}
+.vm{padding:8px 14px}.vm b{display:block;font-weight:600;font-size:15px}
+input[type=text],input[type=datetime-local],textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:4px 0 10px}textarea{min-height:80px;resize:vertical}
+.fm{padding:14px}.fm label{font-weight:600;font-size:13px}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;cursor:pointer;margin-bottom:12px}
+.pg{height:6px;background:var(--card);border-radius:4px;overflow:hidden;margin:6px 0 12px}.pg i{display:block;height:100%;background:var(--acc);width:0}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}.st div{background:var(--card);border-radius:12px;padding:12px}.st b{display:block;font-size:22px}
+.row{display:flex;gap:8px;align-items:center}.cm{padding:10px 14px;display:flex;gap:10px}.cm>div{flex:1;min-width:0}.cm p{margin:2px 0 4px;word-wrap:break-word}.cm small{color:var(--mut)}
+.cm button{background:none;border:0;color:var(--mut);cursor:pointer;padding:2px 8px 2px 0}.cm button.on{color:var(--acc)}
+.pin{font-size:12px;color:var(--mut)}.rep{margin-left:0;display:flex;gap:8px;margin-top:8px}.tag{background:var(--card);border-radius:10px;padding:1px 7px;font-size:12px}
+.card{margin:0 14px 14px;padding:14px;border:1px solid var(--line);border-radius:14px}.card img{width:100%;border-radius:10px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:20px;z-index:20}
+.sr{display:flex;gap:10px;padding:8px 14px;align-items:center;cursor:pointer}.sr .th{width:100px;font-size:9px;padding:2px;flex:none}
+</style></head><body><div id="app"></div><script>
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,10),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+const gauss=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*Math.random())};
+const pois=l=>{if(l<=0)return 0;if(l<30){const L=Math.exp(-l);let k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1}return Math.max(0,Math.round(l+Math.sqrt(l)*gauss()))};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>{n=Math.floor(n);if(n<1e3)return''+n;if(n<1e6)return(n/1e3).toFixed(n<1e4?1:0).replace('.0','')+'K';if(n<1e9)return(n/1e6).toFixed(n<1e7?1:0).replace('.0','')+'M';return(n/1e9).toFixed(1)+'B'};
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const U=[[60,'minute'],[3600,'hour'],[86400,'day'],[604800,'week'],[2629800,'month'],[31557600,'year']];
+const ago=t=>{const s=(Date.now()-t)/1e3;if(s<60)return'just now';for(let i=5;i>=0;i--)if(s>=U[i][0]){const n=Math.floor(s/U[i][0]);return n+' '+U[i][1]+(n>1?'s':'')+' ago'}};
+const dur=s=>{s=Math.round(s);const h=s/3600|0,m=(s%3600/60|0),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const dk=t=>new Date(t).toISOString().slice(0,10),seas=t=>.75+.45*Math.sin((new Date(t).getHours()-8)/24*6.283);
+const rz=(f,w,h)=>new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const k=Math.max(w/i.width,h/i.height);c.getContext('2d').drawImage(i,(w-i.width*k)/2,(h-i.height*k)/2,i.width*k,i.height*k);r(c.toDataURL('image/jpeg',.82))};i.onerror=()=>r(null);i.src=URL.createObjectURL(f)});
+const vdur=f=>new Promise(r=>{if(!f.type.startsWith('video'))return r(0);const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>r(v.duration||0);v.onerror=()=>r(0);v.src=URL.createObjectURL(f)});
+/* ---------- storage: IndexedDB + localStorage mirror, newest wins ---------- */
+let S,DB,ui={s:'channel',sub:'videos',f:{}},persisted='unknown';
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('tubesim',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function idbGet(){try{DB=DB||await idb();return await new Promise(r=>{const q=DB.transaction('kv').objectStore('kv').get('state');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}}
+async function idbSet(v){try{DB=DB||await idb();DB.transaction('kv','readwrite').objectStore('kv').put(v,'state')}catch(e){}}
+function flush(){S.saved=Date.now();idbSet(S);try{localStorage.setItem('tubesim',JSON.stringify(S))}catch(e){}}
+function save(){clearTimeout(save.t);save.t=setTimeout(flush,400)}
+/* ---------- data ---------- */
+const mkCh=(n,h,d)=>({id:uid(),name:n,handle:'@'+h.replace(/^@/,'').replace(/\s+/g,''),desc:d||'Welcome to my channel!',avatar:null,banner:null,created:Date.now(),subs:Math.floor(rnd(2,20)),vids:[],posts:[],daily:{},hue:Math.random()*360|0,ph:Math.random()*6.28});
+const C=()=>S.ch[S.cur];
+/* ---------- comment generator ---------- */
+const FN=['Alex','Mia','Jordan','Sam','Luna','Kai','Noah','Zoe','Ravi','Ella','Leo','Nina','Omar','Ivy','Theo','Maya','Chris','Aisha'],SF=['','_','xx','TV','Plays','123','Official','99','YT','Vibes'];
+const uname=()=>'@'+pick(FN).toLowerCase()+pick(SF)+(Math.random()<.4?Math.random()*99|0:'');
+const PS=['Great video!','Underrated channel honestly','Been waiting for this one','The editing here is so clean','Came for the title, stayed for the whole thing','This deserves way more views','Subscribed after this one','Instantly liked','Quality content as always','Algorithm brought me here and I\u2019m not mad','Who\u2019s watching in 2026?','Needed this today, thank you'];
+const TT=['Loved the part about {k}','{k} \u2014 never thought about it this way','Can you make a part 2 on {k}?','The {k} section was my favorite','Finally someone talks about {k}'];
+const CR=['Audio could be better','Too long, felt stretched','Not sure I agree with this','Intro was too slow','Clickbait title tbh','Meh, expected more'];
+const QS=['What music is used?','What camera do you use?','How long did this take to make?','Where can I learn more?'];
+const EM=['\u{1F525}','\u{1F44F}','\u{1F602}','\u2764\uFE0F','\u{1F64C}','\u{1F4AF}'];
+function genC(o,tot,ra,t0,dt,ti,dr){let n=Math.floor(tot*ra)-o.cc;if(n<=0)return;o.cc+=n;n=Math.min(n,20);const ws=(ti||'').split(/\s+/).map(w=>w.replace(/[^\w]/g,'')).filter(w=>w.length>3);
+for(let i=0;i<n;i++){const r=Math.random();let x;if(r<.05+dr)x=pick(CR);else if(r<.3+dr&&ws.length)x=pick(TT).replace('{k}',pick(ws));else if(r<.4+dr)x=pick(QS);else x=pick(PS);
+o.cm.push({id:uid(),u:uname(),t:x+(Math.random()<.3?' '+pick(EM):''),ts:t0+Math.random()*dt*36e5,l:pois(Math.exp(gauss()*1.1)*2),h:0,p:0,r:[]})}
+if(o.cm.length>220){o.cm.sort((a,b)=>b.ts-a.ts);for(let i=o.cm.length-1;i>=0&&o.cm.length>200;i--){const c=o.cm[i];if(!c.p&&!c.h&&!c.r.length&&!c.own)o.cm.splice(i,1)}}}
+/* ---------- simulation engine ---------- */
+function genQ(){const r=Math.random();let m=r<.5?rnd(.15,.9):r<.82?rnd(.9,2.8):r<.95?rnd(2.8,9):r<.99?rnd(9,45):rnd(45,260);return m*Math.exp(gauss()*.25)}
+function simV(ch,v,now){let t=v.last;if(now<=t)return;const st=Math.max(1,(now-t)/36e5/1500);
+while(t<now){const dt=Math.min(st,(now-t)/36e5),mid=t+dt*18e5,age=(mid-v.pub)/36e5;
+if(age>=0){if(v.sg&&mid>=v.sg.u)v.sg=null;if(!v.sg&&age>20&&Math.random()<.0006*dt)v.sg={u:mid+rnd(24,72)*36e5,m:rnd(1.8,6)};
+const mo=1+.25*Math.sin(mid/7.8e8+ch.ph),base=(30+ch.subs*.05)*v.m*mo;
+const rate=base*(.55*Math.exp(-age/18)+.35*Math.exp(-age/200)+.1/(1+age/3000))*seas(mid)*(v.sg?v.sg.m:1)*Math.exp(gauss()*.22);
+const nv=pois(rate*dt);if(nv){const lk=pois(nv*v.lr),dl=pois(nv*v.lr*v.dr),sb=pois(nv*v.sr),rv=nv*v.rpm/1e3*rnd(.85,1.15);
+v.views+=nv;v.likes+=lk;v.dis+=dl;v.subs+=sb;v.rev+=rv;ch.subs+=sb;const d=dk(mid),o=ch.daily[d]||(ch.daily[d]={v:0,s:0,r:0});o.v+=nv;o.s+=sb;o.r+=rv;genC(v,v.views,.1,t,dt,v.title,v.dr)}}
+t+=dt*36e5}v.last=now}
+function simP(ch,p,now){let t=p.last;if(now<=t)return;const st=Math.max(1,(now-t)/36e5/1500);
+while(t<now){const dt=Math.min(st,(now-t)/36e5),mid=t+dt*18e5,age=(mid-p.ts)/36e5;
+if(age>=0){const n=pois(ch.subs*.035*p.m*(.7*Math.exp(-age/10)+.3*Math.exp(-age/90))*seas(mid)*Math.exp(gauss()*.25)*dt);if(n){p.likes+=n;genC(p,p.likes,.12,t,dt,'',.05)}}t+=dt*36e5}p.last=now}
+function simAll(now){Object.values(S.ch).forEach(ch=>{ch.vids.forEach(v=>simV(ch,v,now));ch.posts.forEach(p=>simP(ch,p,now))})}
+/* ---------- views ---------- */
+const av=(ch,s)=>`<div class="av" style="width:${s}px;height:${s}px;font-size:${s/2}px;background-color:hsl(${ch.hue} 60% 45%);${ch.avatar?`background-image:url('${ch.avatar}')`:''}">${ch.avatar?'':esc(ch.name[0]||'?').toUpperCase()}</div>`;
+const thumb=(v,x)=>`<div class="th" style="${v.thumb?`background-image:url('${v.thumb}')`:`background:linear-gradient(135deg,hsl(${v.hue} 70% 45%),hsl(${v.hue+50} 70% 30%))`}">${v.thumb?'':esc(v.title.slice(0,40))}${x?'':`<span class="dur">${dur(v.dur)}</span>`}</div>`;
+const vcard=v=>`<div class="vc" data-a="watch" data-id="${v.id}">${thumb(v)}<div class="vm"><b>${esc(v.title)}</b><span class="mut">${fmt(v.views)} views \u00b7 ${ago(v.pub)}</span></div></div>`;
+const head=ch=>{const bk=['watch','post','editch','newch','editvid'].includes(ui.s);return`<header>${bk?'<button class="bk" data-a="back">\u2039</button>':''}<b><i>\u25b6</i> TubeSim</b><span data-a="nav" data-t="chs">${av(ch,32)}</span></header>`};
+const NV=[['channel','\u{1F3E0}','Channel'],['studio','\u{1F4CA}','Studio'],['upload','\u2795','Upload'],['chs','\u{1F465}','Channels']];
+const navb=()=>{const t={watch:'channel',post:'channel',editch:'channel',editvid:'channel',newch:'chs'}[ui.s]||ui.s;return`<nav>${NV.map(n=>`<button class="${t==n[0]?'on':''}" data-a="nav" data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join('')}</nav>`};
+function sChannel(ch){const vs=[...ch.vids].sort((a,b)=>b.pub-a.pub);
+let h=`<div class="ban" style="${ch.banner?`background-image:url('${ch.banner}')`:`background:linear-gradient(120deg,hsl(${ch.hue} 70% 45%),hsl(${ch.hue+60} 70% 35%))`}"></div><div class="ci">${av(ch,72)}<div><h1>${esc(ch.name)}</h1><div class="mut">${esc(ch.handle)} \u00b7 ${fmt(ch.subs)} subscribers \u00b7 ${vs.length} videos</div></div></div><p class="mut clamp">${esc(ch.desc)}</p><div class="btns"><button class="b" data-a="editch">Customize channel</button><button class="b" data-a="nav" data-t="studio">Manage videos</button></div><div class="tabs">${['videos','posts','about'].map(t=>`<button class="${ui.sub==t?'on':''}" data-a="sub" data-t="${t}">${t}</button>`).join('')}</div><div style="padding-top:14px">`;
+if(ui.sub=='videos')h+=vs.length?vs.map(vcard).join(''):'<p class="mut pad">No videos yet. Tap Upload to publish your first one.</p>';
+else if(ui.sub=='posts')h+=`<div class="fm"><textarea data-m="ptxt" placeholder="Share an update with your subscribers\u2026">${esc(ui.f.ptxt||'')}</textarea>${ui.f.pimg?`<img src="${ui.f.pimg}" style="width:100%;border-radius:10px;margin-bottom:8px">`:''}<div class="row"><label class="b">\u{1F5BC} Image<input type="file" accept="image/*" data-f="pimg" hidden></label><button class="b r" data-a="newpost">Post</button></div></div>`+[...ch.posts].sort((a,b)=>b.ts-a.ts).map(p=>`<div class="card" data-a="post" data-id="${p.id}" style="cursor:pointer"><div class="row">${av(ch,32)}<div><b>${esc(ch.name)}</b> <span class="mut">${ago(p.ts)}</span></div></div><p>${esc(p.txt)}</p>${p.img?`<img src="${p.img}">`:''}<div class="mut">\u{1F44D} ${fmt(p.likes)} \u00b7 \u{1F4AC} ${fmt(p.cc+(p.oc||0))}</div></div>`).join('');
+else h+=`<div class="pad"><p style="white-space:pre-wrap">${esc(ch.desc)}</p><p class="mut">Joined ${new Date(ch.created).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}<br>${fmt(vs.reduce((a,v)=>a+v.views,0))} total views</p></div>`;
+return h+'</div>'}
+function cmts(o,ch){const cs=[...o.cm].sort((a,b)=>b.p-a.p||b.ts-a.ts).slice(0,60);
+return`<div style="padding:12px 14px;font-weight:600">${fmt(o.cc+(o.oc||0))} comments</div><div class="fm" style="padding-top:0"><input type="text" data-m="cm" placeholder="Comment as ${esc(ch.name)}\u2026" value="${esc(ui.f.cm||'')}"><button class="b r" data-a="addc">Comment</button></div>`+cs.map(c=>`<div class="cm">${c.own?av(ch,36):`<div class="av" style="width:36px;height:36px;background:hsl(${(c.u.charCodeAt(1)*37+c.u.length*11)%360} 55% 45%)">${esc(c.u[1].toUpperCase())}</div>`}<div>${c.p?`<div class="pin">\u{1F4CC} Pinned by ${esc(ch.name)}</div>`:''}<b>${esc(c.own?ch.handle:c.u)}</b> <small>${ago(c.ts)}</small>${c.own?' <span class="tag">Creator</span>':''}<p>${esc(c.t)}</p><div><small>\u{1F44D} ${fmt(c.l)}</small> &nbsp; <button class="${c.h?'on':''}" data-a="heart" data-id="${c.id}">${c.h?'\u2764\uFE0F Hearted':'\u2661 Heart'}</button><button class="${c.p?'on':''}" data-a="pin" data-id="${c.id}">\u{1F4CC} ${c.p?'Unpin':'Pin'}</button><button data-a="rep" data-id="${c.id}">Reply</button><button data-a="delc" data-id="${c.id}">\u{1F5D1}</button></div>${c.r.map(r=>`<div class="cm" style="padding:6px 0">${av(ch,24)}<div><b>${esc(ch.handle)}</b> <span class="tag">Creator</span> <small>${ago(r.ts)}</small><p>${esc(r.t)}</p></div></div>`).join('')}${ui.rp==c.id?`<div class="rep"><input type="text" data-m="rpt" placeholder="Reply\u2026" value="${esc(ui.f.rpt||'')}" style="margin:0"><button class="b r" data-a="sendr" data-id="${c.id}">Send</button></div>`:''}</div></div>`).join('')}
+const O=()=>{const ch=C();return ui.s=='watch'?ch.vids.find(v=>v.id==ui.id):ch.posts.find(p=>p.id==ui.id)};
+function sWatch(ch){const v=O();if(!v)return'';return`<div data-a="toast" data-t="Playback is simulated">${thumb(v,1).replace('class="th"','class="th" style="font-size:44px;'+'"').replace('">'+esc(v.title.slice(0,40)),'">\u25b6')}</div><div class="fm"><h2 style="margin:0 0 4px;font-size:18px">${esc(v.title)}</h2><div class="mut">${v.views.toLocaleString()} views \u00b7 ${new Date(v.pub).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})} (${ago(v.pub)})</div><div class="row" style="margin:12px 0">${av(ch,36)}<div style="flex:1"><b>${esc(ch.name)}</b><div class="mut">${fmt(ch.subs)} subscribers</div></div></div><div class="row"><button class="b ${v.mine=='l'?'on':''}" data-a="lk" data-k="l">\u{1F44D} ${fmt(v.likes+(v.mine=='l'?1:0))}</button><button class="b ${v.mine=='d'?'on':''}" data-a="lk" data-k="d">\u{1F44E} ${fmt(v.dis+(v.mine=='d'?1:0))}</button><button class="b" data-a="editvid" data-id="${v.id}">Edit</button></div><div class="card" style="margin:12px 0;white-space:pre-wrap">${esc(v.desc||'No description.')}<div class="mut" style="margin-top:8px">\u{1F4C1} ${esc(v.fname)} \u00b7 ${(v.size/1048576).toFixed(1)} MB</div></div></div>${cmts(v,ch)}`}
+function sPost(ch){const p=O();if(!p)return'';return`<div class="card"><div class="row">${av(ch,32)}<div><b>${esc(ch.name)}</b> <span class="mut">${ago(p.ts)}</span></div></div><p>${esc(p.txt)}</p>${p.img?`<img src="${p.img}">`:''}<div class="row" style="margin-top:10px"><button class="b ${p.mine?'on':''}" data-a="lkp">\u{1F44D} ${fmt(p.likes+(p.mine?1:0))}</button><button class="b" data-a="delp">Delete</button></div></div>${cmts(p,ch)}`}
+function sStudio(ch){const now=Date.now(),days=[];let s28={v:0,s:0,r:0};for(let i=27;i>=0;i--){const o=ch.daily[dk(now-i*864e5)]||{v:0,s:0,r:0};days.push(o);s28.v+=o.v;s28.s+=o.s;s28.r+=o.r}
+const d14=days.slice(14),mx=Math.max(1,...d14.map(d=>d.v)),tv=ch.vids.reduce((a,v)=>a+v.views,0),tr=ch.vids.reduce((a,v)=>a+v.rev,0),tl=ch.vids.reduce((a,v)=>a+v.likes,0);
+return`<div style="padding:14px 14px 0"><h2 style="margin:0">Channel dashboard</h2><div class="mut">Live \u2014 numbers move while you watch</div></div><div class="st"><div><span class="mut">Subscribers</span><b>${ch.subs.toLocaleString()}</b><small class="mut">+${s28.s.toLocaleString()} in 28 days</small></div><div><span class="mut">Views (28 days)</span><b>${s28.v.toLocaleString()}</b><small class="mut">${tv.toLocaleString()} all time</small></div><div><span class="mut">Revenue (28 days)</span><b>${money(s28.r)}</b><small class="mut">${money(tr)} lifetime</small></div><div><span class="mut">Total likes</span><b>${fmt(tl)}</b><small class="mut">${ch.vids.length} videos</small></div></div><div class="card"><b>Views, last 14 days</b><svg viewBox="0 0 280 90" width="100%" style="margin-top:8px">${d14.map((d,i)=>`<rect x="${i*20+2}" y="${84-d.v/mx*76}" width="15" height="${d.v/mx*76+1}" rx="2" fill="var(--acc)"/>`).join('')}</svg><div class="mut">Peak day: ${fmt(mx)} views</div></div><div style="padding:0 14px;font-weight:600">Content</div>`+[...ch.vids].sort((a,b)=>b.pub-a.pub).map(v=>`<div class="sr" data-a="watch" data-id="${v.id}">${thumb(v,1)}<div style="flex:1;min-width:0"><b>${esc(v.title)}</b><div class="mut">${fmt(v.views)} views \u00b7 \u{1F44D} ${v.views?(v.likes/v.views*100).toFixed(1):0}% \u00b7 ${money(v.rev)}</div><div class="mut">\u{1F4AC} ${fmt(v.cc)} \u00b7 +${fmt(v.subs)} subs</div></div></div>`).join('')}
+function sUpload(ch){const f=ui.f;return`<div class="fm"><h2 style="margin:0 0 10px">Upload video</h2><label class="drop">${f.fname?`\u{1F4C1} ${esc(f.fname)} (${(f.size/1048576).toFixed(1)} MB)`:'\u{1F4C1} Tap to attach any video file'}<input type="file" accept="video/*,*/*" data-f="vfile" hidden></label>${f.fname?`<div class="pg"><i id="pb" style="width:${f.prog||0}%"></i></div>`:''}<label>Title</label><input type="text" data-m="title" maxlength="100" value="${esc(f.title||'')}"><label>Description</label><textarea data-m="desc">${esc(f.desc||'')}</textarea><label>Thumbnail</label><label class="drop" style="padding:12px">${f.thumb?`<img src="${f.thumb}" style="width:100%;border-radius:8px">`:'\u{1F5BC} Upload custom thumbnail (optional)'}<input type="file" accept="image/*" data-f="thumb" hidden></label><label>Publish date (optional, past dates simulate history)</label><input type="datetime-local" data-m="date" value="${esc(f.date||'')}"><button class="b r" id="pub" data-a="publish" ${(f.prog||0)>=100?'':'disabled'} style="width:100%;padding:12px">Publish</button></div>`}
+function sChs(){return`<div class="fm"><h2 style="margin:0 0 8px">Your channels</h2>`+Object.values(S.ch).map(c=>`<div class="sr" style="padding:8px 0" data-a="sw" data-id="${c.id}">${av(c,44)}<div style="flex:1"><b>${esc(c.name)}</b> ${c.id==S.cur?'<span class="tag">Active</span>':''}<div class="mut">${fmt(c.subs)} subs \u00b7 ${c.vids.length} videos</div></div></div>`).join('')+`<button class="b r" data-a="newch" style="width:100%;margin:10px 0">+ Create new channel</button><h3>Data &amp; backup</h3><p class="mut">Saved automatically in IndexedDB plus a localStorage mirror. Persistent storage: <b>${persisted}</b>. Your channels keep simulating while you\u2019re away and catch up when you return.</p><div class="row"><button class="b" data-a="exp">Export backup</button><label class="b">Import file<input type="file" accept=".json" data-f="imp" hidden></label></div><textarea data-m="imp" placeholder="Or paste backup JSON here" style="margin-top:10px">${esc(ui.f.imp||'')}</textarea><button class="b" data-a="impt">Import pasted backup</button></div>`}
+function sForm(){const f=ui.f,nw=ui.s=='newch';return`<div class="fm"><h2 style="margin:0 0 10px">${nw?'New channel':'Customize channel'}</h2>${nw?'':`<div class="ban" style="${f.banner?`background-image:url('${f.banner}')`:'background:var(--card)'};border-radius:10px"></div><label class="b" style="display:inline-block;margin:8px 0">Change banner<input type="file" accept="image/*" data-f="banner" hidden></label><br>`}<div class="row" style="margin-bottom:10px">${av({name:f.name||'?',avatar:f.avatar,hue:C().hue},64)}<label class="b">Change photo<input type="file" accept="image/*" data-f="avatar" hidden></label></div><label>Name</label><input type="text" data-m="name" value="${esc(f.name||'')}"><label>Handle</label><input type="text" data-m="handle" value="${esc(f.handle||'')}"><label>Description</label><textarea data-m="desc">${esc(f.desc||'')}</textarea><button class="b r" data-a="${nw?'mkch':'savech'}" style="width:100%;padding:12px">${nw?'Create channel':'Save'}</button></div>`}
+function sEditV(){const f=ui.f;return`<div class="fm"><h2 style="margin:0 0 10px">Edit video</h2><label>Title</label><input type="text" data-m="title" value="${esc(f.title||'')}"><label>Description</label><textarea data-m="desc">${esc(f.desc||'')}</textarea><label class="drop" style="padding:12px">${f.thumb?`<img src="${f.thumb}" style="width:100%;border-radius:8px">`:'\u{1F5BC} Change thumbnail'}<input type="file" accept="image/*" data-f="thumb" hidden></label><button class="b r" data-a="savev" style="width:100%;padding:12px;margin-bottom:8px">Save</button><button class="b" data-a="delv" style="width:100%">Delete video</button></div>`}
+function render(){const y=scrollY,ch=C(),m={channel:sChannel,watch:sWatch,post:sPost,studio:sStudio,upload:sUpload,chs:sChs,editch:sForm,newch:sForm,editvid:sEditV};$('#app').innerHTML=head(ch)+m[ui.s](ch)+navb();scrollTo(0,y)}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2200)}
+const go=(s,x)=>{ui.s=s;Object.assign(ui,x||{});ui.rp=null;scrollTo(0,0);render()};
+/* ---------- actions ---------- */
+document.addEventListener('input',e=>{const k=e.target.dataset.m;if(k)ui.f[k]=e.target.value});
+document.addEventListener('change',async e=>{const t=e.target,k=t.dataset.f,f=t.files&&t.files[0];if(!k||!f)return;const F=ui.f;
+if(k=='avatar')F.avatar=await rz(f,256,256);else if(k=='banner')F.banner=await rz(f,1200,300);else if(k=='thumb')F.thumb=await rz(f,640,360);else if(k=='pimg')F.pimg=await rz(f,800,450);
+else if(k=='imp'){return importJ(await f.text())}
+else if(k=='vfile'){F.fname=f.name;F.size=f.size;F.dur=await vdur(f)||rnd(180,1200);F.prog=0;if(!F.title)F.title=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');
+clearInterval(ui.up);const step=rnd(3,8);ui.up=setInterval(()=>{F.prog=Math.min(100,(F.prog||0)+step*rnd(.4,1.6));const b=$('#pb');if(b)b.style.width=F.prog+'%';if(F.prog>=100){clearInterval(ui.up);const p=$('#pub');if(p)p.disabled=false}},250)}
+render()});
+function importJ(txt){try{const j=JSON.parse(txt);if(!j.ch||!j.cur)throw 0;if(!confirm('Replace current data with this backup?'))return;S=j;flush();go('channel');toast('Backup restored')}catch(e){toast('Invalid backup file')}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const d=a.dataset,ch=C(),F=ui.f;
+const A={
+nav:()=>{ui.f={};go(d.t)},sub:()=>{ui.sub=d.t;render()},back:()=>go('channel'),toast:()=>toast(d.t),
+watch:()=>go('watch',{id:d.id,f:{}}),post:()=>go('post',{id:d.id,f:{}}),
+editch:()=>go('editch',{f:{name:ch.name,handle:ch.handle,desc:ch.desc,avatar:ch.avatar,banner:ch.banner}}),
+savech:()=>{if(!F.name.trim())return toast('Name required');Object.assign(ch,{name:F.name.trim(),handle:'@'+(F.handle||F.name).replace(/^@/,'').replace(/\s+/g,''),desc:F.desc,avatar:F.avatar,banner:F.banner});save();go('channel',{f:{}});toast('Channel updated')},
+newch:()=>go('newch',{f:{name:'',handle:'',desc:''}}),
+mkch:()=>{if(!(F.name||'').trim())return toast('Name required');const c=mkCh(F.name.trim(),F.handle||F.name,F.desc);c.avatar=F.avatar;S.ch[c.id]=c;S.cur=c.id;save();go('channel',{f:{},sub:'videos'});toast('Channel created')},
+sw:()=>{S.cur=d.id;save();go('channel',{f:{}})},
+publish:()=>{if(!(F.title||'').trim())return toast('Add a title');const dt=F.date?new Date(F.date).getTime():Date.now(),pub=Math.min(dt,Date.now()),m=genQ();
+ch.vids.push({id:uid(),title:F.title.trim(),desc:F.desc||'',thumb:F.thumb||null,hue:Math.random()*360|0,pub,last:pub,dur:F.dur,fname:F.fname,size:F.size,m,lr:Math.min(.09,rnd(.015,.06)*(m>5?1.2:1)),dr:rnd(.02,.14),sr:rnd(.0004,.01)*(m>5?1.3:1),rpm:rnd(1.2,6.5),views:0,likes:0,dis:0,subs:0,rev:0,cc:0,cm:[]});
+simAll(Date.now());save();go('studio',{f:{}});toast('Published!')},
+lk:()=>{const v=O();v.mine=v.mine==d.k?0:d.k;save();render()},
+editvid:()=>{const v=O()||ch.vids.find(x=>x.id==d.id);go('editvid',{id:v.id,f:{title:v.title,desc:v.desc,thumb:v.thumb}})},
+savev:()=>{const v=ch.vids.find(x=>x.id==ui.id);v.title=F.title||v.title;v.desc=F.desc;v.thumb=F.thumb;save();go('watch',{f:{}})},
+delv:()=>{if(confirm('Delete this video permanently?')){ch.vids=ch.vids.filter(x=>x.id!=ui.id);save();go('studio',{f:{}})}},
+newpost:()=>{if(!(F.ptxt||'').trim()&&!F.pimg)return toast('Write something first');const n=Date.now();ch.posts.push({id:uid(),txt:(F.ptxt||'').trim(),img:F.pimg||null,ts:n,last:n,m:(Math.random()<.04?5:1)*rnd(.3,1.8),likes:0,cc:0,cm:[]});F.ptxt='';F.pimg=null;save();render();toast('Posted')},
+lkp:()=>{const p=O();p.mine=!p.mine;save();render()},
+delp:()=>{if(confirm('Delete post?')){ch.posts=ch.posts.filter(x=>x.id!=ui.id);save();go('channel')}},
+addc:()=>{const t=(F.cm||'').trim();if(!t)return;const o=O();o.cm.push({id:uid(),u:ch.handle,own:1,t,ts:Date.now(),l:0,h:0,p:0,r:[]});o.oc=(o.oc||0)+1;F.cm='';save();render()},
+heart:()=>{const c=O().cm.find(x=>x.id==d.id);c.h=c.h?0:1;save();render()},
+pin:()=>{const o=O(),c=o.cm.find(x=>x.id==d.id),w=c.p;o.cm.forEach(x=>x.p=0);c.p=w?0:1;save();render()},
+delc:()=>{const o=O();o.cm=o.cm.filter(x=>x.id!=d.id);save();render()},
+rep:()=>{ui.rp=ui.rp==d.id?null:d.id;F.rpt='';render()},
+sendr:()=>{const t=(F.rpt||'').trim();if(!t)return;O().cm.find(x=>x.id==d.id).r.push({t,ts:Date.now()});ui.rp=null;F.rpt='';save();render()},
+exp:()=>{flush();const j=JSON.stringify(S);try{navigator.clipboard.writeText(j).then(()=>toast('Backup copied to clipboard'))}catch(x){}try{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));l.download='tubesim-backup.json';l.click()}catch(x){}},
+impt:()=>importJ(F.imp||'')};
+if(A[d.a])A[d.a]()});
+/* ---------- boot ---------- */
+async function boot(){const a=await idbGet();let b=null;try{b=JSON.parse(localStorage.getItem('tubesim'))}catch(e){}
+S=[a,b].filter(x=>x&&x.ch).sort((x,y)=>(y.saved||0)-(x.saved||0))[0];
+if(!S){const c=mkCh('My Channel','mychannel','Welcome to my channel!');S={ch:{[c.id]:c},cur:c.id}}
+try{if(navigator.storage&&navigator.storage.persist){persisted=(await navigator.storage.persist())?'granted':'best-effort'}}catch(e){}
+simAll(Date.now());flush();render();
+setInterval(()=>{simAll(Date.now());save();if(!document.activeElement.matches('input,textarea')&&['channel','watch','post','studio'].includes(ui.s))render()},5000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else{simAll(Date.now());render()}});addEventListener('pagehide',flush)}
+boot();
+</script></body></html>
